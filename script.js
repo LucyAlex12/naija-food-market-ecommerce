@@ -1,0 +1,14 @@
+const products=[
+  {name:"Jollof Friday Box",cat:"meals",price:8500,img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80",desc:"Rice, chicken, plantain, slaw, and chilled drink."},
+  {name:"Pepper Soup Bowl",cat:"meals",price:6200,img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80",desc:"Warm spicy bowl for evening cravings."},
+  {name:"Market Tomato Basket",cat:"groceries",price:14800,img:"https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=700&q=80",desc:"Tomatoes, pepper, onions, and cooking staples."},
+  {name:"Plantain Chips Pack",cat:"snacks",price:2500,img:"https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=700&q=80",desc:"Crunchy snack bundle for work or school."},
+  {name:"Zobo Cooler",cat:"drinks",price:1800,img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80",desc:"Cold hibiscus drink with ginger notes."},
+  {name:"Suya Night Pack",cat:"meals",price:7200,img:"https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=80",desc:"Grilled beef-style platter with spice and onions."}
+];
+const cart=JSON.parse(localStorage.getItem("chopCart")||"[]");const money=n=>"NGN "+n.toLocaleString();
+function save(){localStorage.setItem("chopCart",JSON.stringify(cart));count()}function count(){document.querySelectorAll("#cartCount").forEach(e=>e.textContent=cart.length)}
+function render(list=products){const grid=document.querySelector("[data-products]");if(!grid)return;const items=grid.dataset.products==="featured"?products.slice(0,3):list;grid.innerHTML=items.map(p=>`<article class="product" data-cat="${p.cat}"><img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button data-add="${p.name}">Add to cart</button></article>`).join("")}
+function renderCart(){const wrap=document.getElementById("cartItems");if(!wrap)return;wrap.innerHTML=cart.length?cart.map(i=>`<div class="cart-item"><div><strong>${i.name}</strong><p>${money(i.price)}</p></div><span>Ready</span></div>`).join(""):'<div class="cart-item"><strong>Your cart is empty.</strong><a href="menu.html">Open menu</a></div>';document.getElementById("cartTotal").textContent=money(cart.reduce((a,b)=>a+b.price,0))}
+document.addEventListener("click",e=>{const name=e.target.dataset.add;if(name){cart.push(products.find(p=>p.name===name));save();e.target.textContent="Added"}if(e.target.classList.contains("filter")){document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");const cat=e.target.dataset.filter;render(cat==="all"?products:products.filter(p=>p.cat===cat))}});
+render();renderCart();count();
